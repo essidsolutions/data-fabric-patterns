@@ -1,0 +1,6 @@
+claim_id,policy_id,policyholder_name,claim_amount,claim_date,status
+CLM-1001,POL-501,Alice Martin,1250.00,2025-01-15,approved
+CLM-1002,POL-502,Bob Nguyen,890.50,2025-01-18,pending
+CLM-1003,POL-503,Carla Silva,4320.75,2025-02-02,approved
+CLM-1004,POL-504,David Kim,150.00,2025-02-10,rejected
+CLM-1005,POL-505,Elena Rossi,2780.25,2025-02-14,approved

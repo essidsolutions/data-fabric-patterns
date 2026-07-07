@@ -1,0 +1,15 @@
+CREATE {% if if_not_exists %}TABLE IF NOT EXISTS{% else %}TABLE{% endif %} {{ full_table_name }} (
+{% for column in spec.columns -%}
+  {{ column.name }} {{ column.data_type }}{% if not column.nullable %} NOT NULL{% endif %}{% if column.description %} COMMENT '{{ column.description }}'{% endif %}{% if not loop.last %},{% endif %}
+{% endfor %}
+)
+USING {{ spec.target.table_format | upper }}
+{% if spec.incremental_key %}
+PARTITIONED BY ({{ spec.incremental_key }})
+{% endif %}
+TBLPROPERTIES (
+  'domain' = '{{ spec.source.domain }}',
+  'owner_team' = '{{ spec.source.owner_team }}',
+  'layer' = '{{ spec.target.layer }}',
+  'pipeline_id' = '{{ spec.pipeline_id }}'
+);

@@ -1,0 +1,43 @@
+pipeline_id: insurance_claims_bronze
+description: Load anonymised insurance claims into bronze layer
+schedule: "0 5 * * *"
+source:
+  name: claims_source
+  format: csv
+  path: examples/insurance-finance/data/claims.csv
+  domain: insurance_finance
+  owner_team: actuarial_analytics
+  pii_fields:
+    - policyholder_name
+target:
+  catalog: fabric_dev
+  schema_name: bronze_insurance
+  table: claims
+  layer: bronze
+  table_format: delta
+incremental_key: claim_id
+tags:
+  - insurance
+  - bronze
+  - gdpr
+columns:
+  - name: claim_id
+    data_type: STRING
+    nullable: false
+    description: Unique claim identifier
+  - name: policy_id
+    data_type: STRING
+    nullable: false
+  - name: policyholder_name
+    data_type: STRING
+    nullable: true
+    description: PII - hash before silver layer
+  - name: claim_amount
+    data_type: DECIMAL(18,2)
+    nullable: false
+  - name: claim_date
+    data_type: DATE
+    nullable: false
+  - name: status
+    data_type: STRING
+    nullable: false

@@ -1,0 +1,5 @@
+MERGE INTO {{ full_table_name }} AS target
+USING {{ staging_table }} AS source
+ON target.{{ spec.incremental_key }} = source.{{ spec.incremental_key }}
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
